@@ -7,7 +7,12 @@
             <div class="card o-hidden border-0 shadow-lg my-5">
                 <div class="card-body p-0">
                     <div class="row">
-                        <div class="col-lg-6 d-none d-lg-block bg-password-image"></div>
+                        <div class="col-lg-6 d-none d-lg-flex justify-content-center align-items-center">
+                            <img src="{{ asset('img/Logo_GO.png') }}"
+                                alt="GO"
+                                class="img-fluid"
+                                style="max-height: 300px; object-fit: contain; padding-left: 35px;">
+                        </div>
                         <div class="col-lg-6">
                             <div class="p-5">
                                 <div class="text-center">
@@ -15,19 +20,19 @@
                                 </div>
 
                                 @if ($errors->any())
-                                    <div class="alert alert-danger border-left-danger" role="alert">
-                                        <ul class="pl-4 my-2">
-                                            @foreach ($errors->all() as $error)
-                                                <li>{{ $error }}</li>
-                                            @endforeach
-                                        </ul>
-                                    </div>
+                                <div class="alert alert-danger border-left-danger" role="alert">
+                                    <ul class="pl-4 my-2">
+                                        @foreach ($errors->all() as $error)
+                                        <li>{{ $error }}</li>
+                                        @endforeach
+                                    </ul>
+                                </div>
                                 @endif
 
                                 @if (session('status'))
-                                    <div class="alert alert-success border-left-success" role="alert">
-                                        {{ session('status') }}
-                                    </div>
+                                <div class="alert alert-success border-left-success" role="alert">
+                                    {{ session('status') }}
+                                </div>
                                 @endif
 
                                 <form method="POST" action="{{ route('password.email') }}" class="user">
